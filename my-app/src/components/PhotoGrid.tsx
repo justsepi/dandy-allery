@@ -1,0 +1,63 @@
+import ImageList from "@mui/material/ImageList";
+import ImageListItem from "@mui/material/ImageListItem";
+import ImageListItemBar from "@mui/material/ImageListItemBar";
+import CustomizedDialogs from "./UI/FullscreenImage";
+import { useState } from "react";
+import InputFileUpload from "./UI/FileUploadButton";
+import { type GalleryItem, itemData } from "../utils/data";
+import { IconButton } from "@mui/material";
+import InfoIcon from "@mui/icons-material/Info";
+
+export default function TitlebarImageList() {
+  const [images, setImages] = useState<GalleryItem[]>(itemData);
+  const [image, setImage] = useState<GalleryItem>();
+  const [open, setOpen] = useState<boolean>(false);
+
+  const uploadHandler = (files: FileList) => {
+    const newItem: GalleryItem[] = Array.from(files).map((file) => ({
+      id: crypto.randomUUID(),
+      img: URL.createObjectURL(file),
+      title: file.name,
+      author: "@you",
+      description: "Uploaded Image",
+      order: 0,
+    }));
+
+    setImages((Prev) => [...Prev, ...newItem]);
+  };
+
+  return (
+    <>
+      <ImageList cols={2} gap={24} sx={{ width: 800, height: "100%" }}>
+        {images.map((item) => (
+          <ImageListItem key={item.id}>
+            <img src={item.img} alt={item.title} loading="lazy" />
+            <ImageListItemBar
+              title={item.title}
+              subtitle={item.author}
+              actionIcon={
+                <IconButton
+                  color="inherit"
+                  onClick={() => {
+                    setOpen(true);
+                    setImage(item);
+                  }}
+                >
+                  <InfoIcon />
+                </IconButton>
+              }
+            />
+          </ImageListItem>
+        ))}
+      </ImageList>
+      <InputFileUpload onUpload={uploadHandler} />
+      <CustomizedDialogs
+        open={open}
+        setOpen={setOpen}
+        imageData={image}
+        images={images}
+        setImages={setImages}
+      />
+    </>
+  );
+}
