@@ -14,7 +14,7 @@ export const itemData: GalleryItem[] = [
   {
     id: "1",
     order: 0,
-    img: "https://images.unsplash.com/photo-1551963831-b3b1ca40c98e",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRg7pX3DjI8bH3yhBqFPmv59v-V9RP3lhdw_kKfbZB5bg&s=10",
     title: "Breakfast",
     description: "test test",
     author: "@sepijego",
@@ -25,7 +25,7 @@ export const itemData: GalleryItem[] = [
   {
     id: "2",
     order: 0,
-    img: "https://images.unsplash.com/photo-1551782450-a2132b4ba21d",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS04SQtGqoj7x1Ug1j1G6hiSpsILzI_2hk3kqSA9bPHAg&s=10",
     title: "Burger",
     author: "@bobakarolina",
     description: "test test",
@@ -33,7 +33,7 @@ export const itemData: GalleryItem[] = [
   {
     id: "3",
     order: 0,
-    img: "https://images.unsplash.com/photo-1522770179533-24471fcdba45",
+    img: "https://stg.nyip.edu/media/zoo/images/6-cameras-for-new-photographers_0942096857216f4144e5624dc2d78b8b.png",
     title: "Camera",
     author: "@brunesco",
     description: "test test",
@@ -41,7 +41,7 @@ export const itemData: GalleryItem[] = [
   {
     id: "4",
     order: 0,
-    img: "https://images.unsplash.com/photo-1444418776041-9c7e33cc5a9c",
+    img: "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/flat-white-3402c4f.jpg?quality=90&resize=500,454",
     title: "Coffee",
     author: "@nolanissac",
     cols: 2,
@@ -50,7 +50,7 @@ export const itemData: GalleryItem[] = [
   {
     id: "5",
     order: 0,
-    img: "https://images.unsplash.com/photo-1533827432537-70133748f5c8",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQ5QW9BnQ0AgDhEWthOdPhYG839z3fkmJhIuXO-_mXuA&s=10",
     title: "Hats",
     author: "@hjrc33",
     cols: 2,
@@ -59,7 +59,7 @@ export const itemData: GalleryItem[] = [
   {
     id: "6",
     order: 0,
-    img: "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_CdESNrp3tzhH0TZsPOLzgQJcDgLntpQy2sod3fZ5Rw&s=10",
     title: "Honey",
     author: "@arwinneil",
     rows: 2,
@@ -70,7 +70,7 @@ export const itemData: GalleryItem[] = [
   {
     id: "7",
     order: 0,
-    img: "https://images.unsplash.com/photo-1516802273409-68526ee1bdd6",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ__2nHuA91LxKw9xYJHC7aD-vyNkeirHALf_rZALksvw&s",
     title: "Basketball",
     author: "@tjdragotta",
     description: "test test",
@@ -78,7 +78,7 @@ export const itemData: GalleryItem[] = [
   {
     id: "8",
     order: 0,
-    img: "https://images.unsplash.com/photo-1518756131217-31eb79b20e8f",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfzVdSpyCBzlRvEqqC4Oet_0ctXDk4YtovWhRcXDmBEg&s=10",
     title: "Fern",
     author: "@katie_wasserman",
     description: "test test",
@@ -86,7 +86,7 @@ export const itemData: GalleryItem[] = [
   {
     id: "9",
     order: 0,
-    img: "https://images.unsplash.com/photo-1597645587822-e99fa5d45d25",
+    img: "https://cdn.britannica.com/90/236590-050-27422B8D/Close-up-of-mushroom-growing-on-field.jpg",
     title: "Mushrooms",
     author: "@silverdalex",
     rows: 2,
@@ -96,7 +96,7 @@ export const itemData: GalleryItem[] = [
   {
     id: "10",
     order: 0,
-    img: "https://images.unsplash.com/photo-1567306301408-9b74779a11af",
+    img: "https://www.gustorafoods.com/cdn/shop/articles/fresh-cherry-tomatoes-white-basil-top-view.jpg?v=1686657207&width=1100",
     title: "Tomato basil",
     author: "@shelleypauls",
     description: "test test",
@@ -104,7 +104,7 @@ export const itemData: GalleryItem[] = [
   {
     id: "11",
     order: 0,
-    img: "https://images.unsplash.com/photo-1471357674240-e1a485acb3e1",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBp5SLWiTihzkIObY3Zmej9saCjf8V6M3eY66b7u2OnQ&s=10",
     title: "Sea star",
     author: "@peterlaster",
     description: "test test",
@@ -112,7 +112,7 @@ export const itemData: GalleryItem[] = [
   {
     id: "12",
     order: 0,
-    img: "https://images.unsplash.com/photo-1589118949245-7d38baf380d6",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDHIeI8xSogbHg4AcfDagyJQcOigoTbjN8Jo-L_OM7sw&s=10",
     title: "Bike",
     author: "@southside_customs",
     cols: 2,
