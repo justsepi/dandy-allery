@@ -41,18 +41,19 @@ export default function CustomizedDialogs({
   imageData,
   setImages,
 }: ModalProps) {
-  const handleClose = () => {
-    setOpen(false);
-  };
-  const { control, getFieldState, handleSubmit } = useForm<IEditFormInputs>({
+  const { control, handleSubmit } = useForm<IEditFormInputs>({
+    values: imageData,
     defaultValues: {
-      author: "sina",
+      author: "",
     },
   });
-  console.log(getFieldState("author"));
-
   const [openDeleteModal, setDeleteModal] = useState(false);
-  const [openEditModal, setEditModal] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
+
+  const handleClose = () => {
+    setIsEditing(false);
+    setOpen(false);
+  };
 
   const deleteHandler = () => {
     if (!imageData) return;
@@ -62,7 +63,11 @@ export default function CustomizedDialogs({
   };
 
   const onSubmit = (p: IEditFormInputs) => {
-    console.log(p);
+    if (!imageData) return;
+    setImages((Prev) =>
+      Prev.map((item) => (item.id === imageData.id ? { ...item, ...p } : item)),
+    );
+    setIsEditing(false);
   };
 
   return (
@@ -100,17 +105,36 @@ export default function CustomizedDialogs({
           <CloseIcon />
         </IconButton>
         <DialogContent dividers>
-          <Typography gutterBottom>{imageData?.description}</Typography>
+          {isEditing ? (
+            <>
+              <Controller
+                name="author"
+                control={control}
+                render={({ field }) => <TextField {...field} label="Author" />}
+              />
+              <Controller
+                name="description"
+                control={control}
+                render={({ field }) => (
+                  <TextField {...field} label="Description" />
+                )}
+              />
+            </>
+          ) : (
+            <Typography gutterBottom>{imageData?.description}</Typography>
+          )}
         </DialogContent>
         <DialogActions>
           <Button
             sx={{ color: "red" }}
             autoFocus
-            onClick={() => setDeleteModal(true)}
+            onClick={() => (isEditing ? () => {} : setDeleteModal(true))}
           >
-            Delete
+            {isEditing ? "cancel" : "Delete"}
           </Button>
-          <Button onClick={() => setEditModal(true)}>Edit</Button>
+          <Button onClick={() => (isEditing ? () => {} : setIsEditing(true))}>
+            {isEditing ? "save" : "edit"}
+          </Button>
         </DialogActions>
       </BootstrapDialog>
       <Dialog open={openDeleteModal} onClose={() => setDeleteModal(false)}>
@@ -122,7 +146,7 @@ export default function CustomizedDialogs({
           </Button>
         </DialogActions>
       </Dialog>
-      <Dialog open={openEditModal} onClose={() => setEditModal(false)}>
+      {/* <Dialog open={isEditing} onClose={() => setIsEditing(false)}>
         <DialogTitle sx={{ color: "inherit" }}>Editing</DialogTitle>
         <DialogActions>
           <Controller
@@ -143,12 +167,12 @@ export default function CustomizedDialogs({
               />
             )}
           />
-          <Button onClick={() => setEditModal(false)}>Cancel</Button>
+          <Button onClick={() => setIsE(false)}>Cancel</Button>
           <Button onClick={handleSubmit(onSubmit)} sx={{ color: "green" }}>
             Submit
           </Button>
         </DialogActions>
-      </Dialog>
+      </Dialog> */}
     </>
   );
 }
