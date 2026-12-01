@@ -96,7 +96,7 @@ export const itemData: GalleryItem[] = [
   {
     id: "10",
     order: 0,
-    img: "https://www.gustorafoods.com/cdn/shop/articles/fresh-cherry-tomatoes-white-basil-top-view.jpg?v=1686657207&width=1100",
+    img: "https://static.vecteezy.com/system/resources/thumbnails/072/908/359/small/fresh-tomatoes-garlic-and-basil-on-a-wooden-cutting-board-free-photo.jpeg",
     title: "Tomato basil",
     author: "@shelleypauls",
     description: "test test",

@@ -68,8 +68,9 @@ export default function CustomizedDialogs({
       Prev.map((item) => (item.id === imageData.id ? { ...item, ...p } : item)),
     );
     setIsEditing(false);
+    console.log(p);
   };
-
+  console.log(isEditing);
   return (
     <>
       <BootstrapDialog
@@ -78,7 +79,12 @@ export default function CustomizedDialogs({
         open={open}
       >
         <DialogTitle
-          sx={{ m: 8, p: 1, color: "inherit", textAlign: "center" }}
+          sx={{
+            m: 8,
+            p: 1,
+            color: "inherit",
+            textAlign: "center",
+          }}
           id="customized-dialog-title"
         >
           {isEditing ? (
@@ -98,11 +104,12 @@ export default function CustomizedDialogs({
           alt={imageData?.title}
           style={{
             display: "block",
-            maxWidth: "100vw",
+            maxWidth: "90vw",
             maxHeight: "35vh",
           }}
         />
         <IconButton
+          type="button"
           aria-label="close"
           onClick={handleClose}
           sx={(theme) => ({
@@ -114,49 +121,69 @@ export default function CustomizedDialogs({
         >
           <CloseIcon />
         </IconButton>
-        <DialogContent dividers>
-          {isEditing ? (
-            <>
-              <Controller
-                name="author"
-                control={control}
-                render={({ field }) => <TextField {...field} label="Author" />}
-              />
-              <Controller
-                name="description"
-                control={control}
-                render={({ field }) => (
-                  <TextField {...field} label="Description" />
-                )}
-              />
-              <Controller
-                name="order"
-                control={control}
-                render={({ field }) => <TextField {...field} label="Order" />}
-              />
-            </>
-          ) : (
-            <Typography gutterBottom>{imageData?.description}</Typography>
-          )}
-        </DialogContent>
-        <DialogActions>
-          <Button
-            sx={{ color: "red" }}
-            autoFocus
-            onClick={() =>
-              isEditing ? setIsEditing(false) : setDeleteModal(true)
-            }
+
+        <form style={{ display: "block" }}>
+          <DialogContent
+            sx={{
+              display: "flex",
+              alignment: "center",
+              gap: 2,
+            }}
+            dividers
           >
-            {isEditing ? "cancel" : "Delete"}
-          </Button>
-          <Button
-            onClick={() =>
-              isEditing ? handleSubmit(onSubmit) : setIsEditing(true)
-            }
-          >
-            {isEditing ? "save" : "edit"}
-          </Button>
-        </DialogActions>
+            {isEditing ? (
+              <>
+                <Controller
+                  name="author"
+                  control={control}
+                  render={({ field }) => (
+                    <TextField {...field} label="Author" />
+                  )}
+                />
+                <Controller
+                  name="description"
+                  control={control}
+                  render={({ field }) => (
+                    <TextField multiline {...field} label="Description" />
+                  )}
+                />
+                <Controller
+                  name="order"
+                  control={control}
+                  render={({ field }) => <TextField {...field} label="Order" />}
+                />
+              </>
+            ) : (
+              <Typography
+                sx={{ textAlign: "center", alignment: "center" }}
+                gutterBottom
+              >
+                {imageData?.description}
+              </Typography>
+            )}
+          </DialogContent>
+          <DialogActions>
+            <Button
+              type="button"
+              sx={{ color: "red" }}
+              autoFocus
+              onClick={() =>
+                isEditing ? setIsEditing(false) : setDeleteModal(true)
+              }
+            >
+              {isEditing ? "cancel" : "Delete"}
+            </Button>
+            {isEditing ? (
+              <Button type="button" onClick={handleSubmit(onSubmit)}>
+                save
+              </Button>
+            ) : (
+              <Button type="button" onClick={() => setIsEditing(true)}>
+                edit
+              </Button>
+            )}
+          </DialogActions>
+        </form>
       </BootstrapDialog>
       <Dialog open={openDeleteModal} onClose={() => setDeleteModal(false)}>
         <DialogTitle sx={{ color: "inherit" }}>Delete this image?</DialogTitle>

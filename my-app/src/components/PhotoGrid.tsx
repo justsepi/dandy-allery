@@ -55,7 +55,6 @@ export default function TitlebarImageList() {
         open={open}
         setOpen={setOpen}
         imageData={image}
-        images={images}
         setImages={setImages}
       />
     </>
