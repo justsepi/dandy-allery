@@ -194,33 +194,6 @@ export default function CustomizedDialogs({
           </Button>
         </DialogActions>
       </Dialog>
-      {/* <Dialog open={isEditing} onClose={() => setIsEditing(false)}>
-        <DialogTitle sx={{ color: "inherit" }}>Editing</DialogTitle>
-        <DialogActions>
-          <Controller
-            name={"author"}
-            control={control}
-            render={({ field: { onChange, value } }) => (
-              <TextField onChange={onChange} value={value} label={"author"} />
-            )}
-          />
-          <Controller
-            name={"description"}
-            control={control}
-            render={({ field: { onChange, value } }) => (
-              <TextField
-                onChange={onChange}
-                value={value}
-                label={"description"}
-              />
-            )}
-          />
-          <Button onClick={() => setIsE(false)}>Cancel</Button>
-          <Button onClick={handleSubmit(onSubmit)} sx={{ color: "green" }}>
-            Submit
-          </Button>
-        </DialogActions>
-      </Dialog> */}
     </>
   );
 }
