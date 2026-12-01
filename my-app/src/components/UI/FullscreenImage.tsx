@@ -78,10 +78,20 @@ export default function CustomizedDialogs({
         open={open}
       >
         <DialogTitle
-          sx={{ m: 8, p: 1, color: "inherit" }}
+          sx={{ m: 8, p: 1, color: "inherit", textAlign: "center" }}
           id="customized-dialog-title"
         >
-          {imageData?.title}
+          {isEditing ? (
+            <Controller
+              name="title"
+              control={control}
+              render={({ field }) => (
+                <TextField {...field} label="Title" size="small" />
+              )}
+            />
+          ) : (
+            imageData?.title
+          )}
         </DialogTitle>
         <img
           src={imageData?.img}
@@ -119,6 +129,11 @@ export default function CustomizedDialogs({
                   <TextField {...field} label="Description" />
                 )}
               />
+              <Controller
+                name="order"
+                control={control}
+                render={({ field }) => <TextField {...field} label="Order" />}
+              />
             </>
           ) : (
             <Typography gutterBottom>{imageData?.description}</Typography>
@@ -128,11 +143,17 @@ export default function CustomizedDialogs({
           <Button
             sx={{ color: "red" }}
             autoFocus
-            onClick={() => (isEditing ? () => {} : setDeleteModal(true))}
+            onClick={() =>
+              isEditing ? setIsEditing(false) : setDeleteModal(true)
+            }
           >
             {isEditing ? "cancel" : "Delete"}
           </Button>
-          <Button onClick={() => (isEditing ? () => {} : setIsEditing(true))}>
+          <Button
+            onClick={() =>
+              isEditing ? handleSubmit(onSubmit) : setIsEditing(true)
+            }
+          >
             {isEditing ? "save" : "edit"}
           </Button>
         </DialogActions>
