@@ -8,8 +8,8 @@ import DialogActions from "@mui/material/DialogActions";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 import Typography from "@mui/material/Typography";
-import { type GalleryItem } from "../../utils/data";
-import { Controller, useForm } from "react-hook-form";
+import { itemData, type GalleryItem } from "../../utils/data";
+import { Controller, FormProvider, useForm } from "react-hook-form";
 import { TextField } from "@mui/material";
 
 interface ModalProps {
@@ -43,9 +43,7 @@ export default function CustomizedDialogs({
 }: ModalProps) {
   const { control, handleSubmit } = useForm<IEditFormInputs>({
     values: imageData,
-    defaultValues: {
-      author: "",
-    },
+    defaultValues: {},
   });
   const [openDeleteModal, setDeleteModal] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
@@ -80,8 +78,8 @@ export default function CustomizedDialogs({
       >
         <DialogTitle
           sx={{
-            m: 8,
-            p: 1,
+            m: 2,
+            p: 0,
             color: "inherit",
             textAlign: "center",
           }}
@@ -122,7 +120,24 @@ export default function CustomizedDialogs({
           <CloseIcon />
         </IconButton>
 
-        <form style={{ display: "block" }}>
+        <FormProvider
+          onSubmit={handleSubmit(onSubmit)}
+          style={{ display: "block" }}
+        >
+          {isEditing && (
+            <Controller
+              name="description"
+              control={control}
+              render={({ field }) => (
+                <TextField
+                  sx={{ my: "20px" }}
+                  multiline
+                  {...field}
+                  label="Description"
+                />
+              )}
+            />
+          )}
           <DialogContent
             sx={{
               display: "flex",
@@ -141,16 +156,21 @@ export default function CustomizedDialogs({
                   )}
                 />
                 <Controller
-                  name="description"
-                  control={control}
-                  render={({ field }) => (
-                    <TextField multiline {...field} label="Description" />
-                  )}
-                />
-                <Controller
                   name="order"
                   control={control}
-                  render={({ field }) => <TextField {...field} label="Order" />}
+                  rules={{
+                    required: "Order is required",
+                    min: {
+                      value: 1,
+                      message: "Must be between 1 and 100",
+                    },
+                    validate: (value) =>
+                      Number.isInteger(Number(value)) ||
+                      "Only whole numbers are allowed",
+                  }}
+                  render={({ field }) => (
+                    <TextField type="number" {...field} label="Order" />
+                  )}
                 />
               </>
             ) : (
@@ -183,7 +203,7 @@ export default function CustomizedDialogs({
               </Button>
             )}
           </DialogActions>
-        </form>
+        </FormProvider>
       </BootstrapDialog>
       <Dialog open={openDeleteModal} onClose={() => setDeleteModal(false)}>
         <DialogTitle sx={{ color: "inherit" }}>Delete this image?</DialogTitle>

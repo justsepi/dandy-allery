@@ -2,7 +2,7 @@ import ImageList from "@mui/material/ImageList";
 import ImageListItem from "@mui/material/ImageListItem";
 import ImageListItemBar from "@mui/material/ImageListItemBar";
 import CustomizedDialogs from "./UI/FullscreenImage";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import InputFileUpload from "./UI/FileUploadButton";
 import { type GalleryItem, itemData } from "../utils/data";
 import { IconButton } from "@mui/material";
@@ -12,6 +12,12 @@ export default function TitlebarImageList() {
   const [images, setImages] = useState<GalleryItem[]>(itemData);
   const [image, setImage] = useState<GalleryItem>();
   const [open, setOpen] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (!image) return;
+    const updated = images.find((item) => item.id === image.id);
+    if (updated) setImage(updated);
+  }, [images, image]);
 
   const uploadHandler = (files: FileList) => {
     const newItem: GalleryItem[] = Array.from(files).map((file) => ({
@@ -29,26 +35,37 @@ export default function TitlebarImageList() {
   return (
     <>
       <ImageList cols={2} gap={24} sx={{ width: 800, height: "100%" }}>
-        {images.map((item) => (
-          <ImageListItem key={item.id}>
-            <img src={item.img} alt={item.title} loading="lazy" />
-            <ImageListItemBar
-              title={item.title}
-              subtitle={item.author}
-              actionIcon={
-                <IconButton
-                  color="inherit"
-                  onClick={() => {
-                    setOpen(true);
-                    setImage(item);
-                  }}
-                >
-                  <InfoIcon />
-                </IconButton>
-              }
-            />
-          </ImageListItem>
-        ))}
+        {images
+          .sort((a, b) => a.order - b.order)
+          .map((item) => (
+            <ImageListItem key={item.id}>
+              <img
+                src={item.img}
+                alt={item.title}
+                loading="lazy"
+                onClick={() => {
+                  setOpen(true);
+                  setImage(item);
+                }}
+              />
+              <ImageListItemBar
+                sx={{}}
+                title={item.title}
+                subtitle={item.author}
+                actionIcon={
+                  <IconButton
+                    color="inherit"
+                    onClick={() => {
+                      setOpen(true);
+                      setImage(item);
+                    }}
+                  >
+                    <InfoIcon />
+                  </IconButton>
+                }
+              />
+            </ImageListItem>
+          ))}
       </ImageList>
       <InputFileUpload onUpload={uploadHandler} />
       <CustomizedDialogs
