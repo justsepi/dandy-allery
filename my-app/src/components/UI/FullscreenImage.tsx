@@ -8,7 +8,7 @@ import DialogActions from "@mui/material/DialogActions";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 import Typography from "@mui/material/Typography";
-import { itemData, type GalleryItem } from "../../utils/data";
+import { type GalleryItem } from "../../utils/data";
 import { Controller, FormProvider, useForm } from "react-hook-form";
 import { TextField } from "@mui/material";
 
