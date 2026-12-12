@@ -1,4 +1,4 @@
-:root {
+/* :root {
   --text: #d7d0e0;
   --text-h: #08060d;
   --bg: #fff;
@@ -51,11 +51,10 @@
 }
 
 #root {
-  width: 1126px;
+  width: 100%;
   max-width: 100%;
   margin: 0 auto;
   text-align: center;
-  border-inline: 1px solid var(--border);
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -63,7 +62,11 @@
 }
 
 body {
-  margin: 10;
+  margin: 0px;
+  color: #f3f4f6;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
@@ -113,4 +116,4 @@ code {
 
 div {
   align-items: center;
-}
+} */
