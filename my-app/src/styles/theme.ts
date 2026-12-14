@@ -11,21 +11,43 @@ export const theme = createTheme({
       paper: "#fdfdfb",
     },
     text: {
-      primary: "#ecebe8",
+      primary: "#1c1917",
       secondary: "#78716c",
     },
   },
   typography: {
     fontFamily: '"Inter", "Helvetica Neue", Arial, sans-serif',
+    h2: {
+      fontSize: "0.95rem",
+      fontWeight: 700,
+      letterSpacing: "-0.03em",
+      color: "#292524",
+    },
     h4: {
       fontSize: "0.95rem",
       fontWeight: 600,
       letterSpacing: "-0.02em",
+      h5: {
+        fontSize: "1.05rem",
+        fontWeight: "600",
+        letterSpacing: "-0.015em",
+        color: "#1c1917",
+      },
     },
     h6: {
       fontSize: "0.95rem",
       fontWeight: 500,
       letterSpacing: "-0.01em",
+    },
+    body1: {
+      fontSize: "0.95rem",
+      lineHeight: 1.6,
+      color: "#292524",
+    },
+    body2: {
+      fontSize: "0.85rem",
+      lineHeight: 1.5,
+      color: "#57534e",
     },
     button: {
       textTransform: "none",
