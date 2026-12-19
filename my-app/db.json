@@ -1,0 +1,135 @@
+{
+  "photos": [
+    {
+      "id": "1",
+      "order": 1,
+      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRg7pX3DjI8bH3yhBqFPmv59v-V9RP3lhdw_kKfbZB5bg&s=10",
+      "title": "Breakfast",
+      "description": "test test",
+      "author": "@sepijego",
+      "featured": true
+    },
+    {
+      "id": "2",
+      "order": 1,
+      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS04SQtGqoj7x1Ug1j1G6hiSpsILzI_2hk3kqSA9bPHAg&s=10",
+      "title": "Burger",
+      "author": "@bobakarolina",
+      "description": "test test"
+    },
+    {
+      "id": "3",
+      "order": 1,
+      "img": "https://stg.nyip.edu/media/zoo/images/6-cameras-for-new-photographers_0942096857216f4144e5624dc2d78b8b.png",
+      "title": "Camera",
+      "author": "@brunesco",
+      "description": "test test"
+    },
+    {
+      "id": "4",
+      "order": 1,
+      "img": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/flat-white-3402c4f.jpg?quality=90&resize=500,454",
+      "title": "Coffee",
+      "author": "@nolanissac",
+      "description": "test test"
+    },
+    {
+      "id": "5",
+      "order": 1,
+      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQ5QW9BnQ0AgDhEWthOdPhYG839z3fkmJhIuXO-_mXuA&s=10",
+      "title": "Hats",
+      "author": "@hjrc33",
+      "description": "test test"
+    },
+    {
+      "id": "6",
+      "order": 1,
+      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_CdESNrp3tzhH0TZsPOLzgQJcDgLntpQy2sod3fZ5Rw&s=10",
+      "title": "Honey",
+      "author": "@arwinneil",
+      "featured": true,
+      "description": "test test"
+    },
+    {
+      "id": "7",
+      "order": 1,
+      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ__2nHuA91LxKw9xYJHC7aD-vyNkeirHALf_rZALksvw&s",
+      "title": "Basketball",
+      "author": "@tjdragotta",
+      "description": "test test"
+    },
+    {
+      "id": "8",
+      "order": 1,
+      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfzVdSpyCBzlRvEqqC4Oet_0ctXDk4YtovWhRcXDmBEg&s=10",
+      "title": "Fern",
+      "author": "@katie_wasserman",
+      "description": "test test"
+    },
+    {
+      "id": "9",
+      "order": 1,
+      "img": "https://cdn.britannica.com/90/236590-050-27422B8D/Close-up-of-mushroom-growing-on-field.jpg",
+      "title": "Mushrooms",
+      "author": "@silverdalex",
+      "description": "test test"
+    },
+    {
+      "id": "10",
+      "order": 1,
+      "img": "https://static.vecteezy.com/system/resources/thumbnails/072/908/359/small/fresh-tomatoes-garlic-and-basil-on-a-wooden-cutting-board-free-photo.jpeg",
+      "title": "Tomato basil",
+      "author": "@shelleypauls",
+      "description": "test test"
+    },
+    {
+      "id": "11",
+      "order": 1,
+      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBp5SLWiTihzkIObY3Zmej9saCjf8V6M3eY66b7u2OnQ&s=10",
+      "title": "Sea star",
+      "author": "@peterlaster",
+      "description": "test test"
+    },
+    {
+      "id": "12",
+      "order": 1,
+      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDHIeI8xSogbHg4AcfDagyJQcOigoTbjN8Jo-L_OM7sw&s=10",
+      "title": "Bike",
+      "author": "@southside_customs",
+      "description": "test test"
+    },
+    {
+      "img": "blob:http://localhost:5173/fd84127d-9c5c-43b4-962d-39449fe8a567",
+      "title": "wp11058350-gruvbox-wallpapers.png",
+      "author": "@you",
+      "description": "Uploaded Image",
+      "order": 12,
+      "id": "Oyfij2mPOh8"
+    },
+    {
+      "img": "blob:http://localhost:5173/0dab2f0c-5f0e-463e-9d64-448277da6a77",
+      "title": "Untitled.jpg",
+      "author": "@you",
+      "description": "Uploaded Image",
+      "order": 13,
+      "id": "wp4-GCpR1so"
+    },
+    {
+      "img": "blob:http://localhost:5173/068d5358-5dc2-4044-95fb-9a4c5f93abb2",
+      "title": "cover.jpg",
+      "author": "@you",
+      "description": "Uploaded Image",
+      "order": 14,
+      "id": "Us11JImv8QI"
+    },
+    {
+      "img": "blob:http://localhost:5173/8a5c3c13-d847-431e-9f8d-52a431b9a7d6",
+      "title": "Cozy Cinema-Inspired Loft Study.png",
+      "author": "@you",
+      "description": "Uploaded Image",
+      "order": 15,
+      "id": "kfQ20ZUm8vI"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

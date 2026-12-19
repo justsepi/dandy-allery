@@ -26,15 +26,23 @@ export default function InputFileUpload({ onUpload }: InputFileUploadProps) {
       tabIndex={-1}
       startIcon={<CloudUploadIcon />}
       sx={{
-        position: "fixed",
-        bottom: "24px",
-        left: "50%",
-        transform: "translateX(-50%)",
-        zIndex: 1300,
-        boxShadow: "0 8px 24px rgba(0, 0, 0,0.18)",
+        bgcolor: "#f5f5f7",
+        color: "#111111",
+        borderRadius: "999",
+        px: 2.25,
+        py: 0.75,
+        fontsize: "0.875rem",
+        fontWeight: "600",
+        letterSpacing: "-0.01em",
+        textTransform: "none",
+        boxShadow: "none",
+        "&:hover": {
+          bgcolor: "#e8e8ed",
+          boxShadow: "none",
+        },
       }}
     >
-      Upload files
+      Upload
       <VisuallyHiddenInput
         type="file"
         accept="image/*"

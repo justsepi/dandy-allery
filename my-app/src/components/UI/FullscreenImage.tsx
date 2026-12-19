@@ -10,7 +10,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import Typography from "@mui/material/Typography";
 import { type GalleryItem } from "../../utils/data";
 import { Controller, FormProvider, useForm } from "react-hook-form";
-import { Paper, TextField } from "@mui/material";
+import { TextField } from "@mui/material";
 import { Box } from "@mui/material";
 
 interface ModalProps {
@@ -18,6 +18,8 @@ interface ModalProps {
   setOpen: (open: boolean) => void;
   imageData?: GalleryItem;
   setImages: Dispatch<SetStateAction<GalleryItem[]>>;
+  onUpdate: (id: string, updates: Partial<GalleryItem>) => Promise<void>;
+  onDelete: (id: string) => Promise<void>;
 }
 
 interface IEditFormInputs {
@@ -82,7 +84,17 @@ export default function CustomizedDialogs({
           },
         }}
       >
-        <Paper sx={{ bgcolor: "#fdfdfb", p: 2, pb: 3 }}>
+        <Box
+          sx={{
+            bgcolor: "#fdfdfb",
+            pt: 1.25,
+            px: 2,
+            pb: 3.5,
+            borderRadius: 1.5,
+            boxShadow: "0 24px 60px rgba(0, 0, , 0.35)",
+            position: "relative",
+          }}
+        >
           <DialogTitle
             sx={{
               m: 2,
@@ -175,7 +187,7 @@ export default function CustomizedDialogs({
                     rules={{
                       required: "Order is required",
                       min: {
-                        value: 1,
+                        value: 0,
                         message: "Must be between 1 and 100",
                       },
                       validate: (value) =>
@@ -189,7 +201,13 @@ export default function CustomizedDialogs({
                 </>
               ) : (
                 <Typography
-                  sx={{ textAlign: "center", alignment: "center" }}
+                  sx={{
+                    textAlign: "center",
+                    maxHeight: 110,
+                    overflowY: "auto",
+                    overflowWrap: "anywhere",
+                    px: 2,
+                  }}
                   gutterBottom
                 >
                   {imageData?.description}
@@ -197,10 +215,10 @@ export default function CustomizedDialogs({
               )}
             </DialogContent>
           </FormProvider>
-        </Paper>
+        </Box>
         <DialogActions
           sx={{
-            bgcolor: "#fdfdfb",
+            bgcolor: "#ffffff",
             borderRadius: 999,
             px: 2,
             alignSelf: "center",

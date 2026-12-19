@@ -17,6 +17,10 @@ export const theme = createTheme({
   },
   typography: {
     fontFamily: '"Inter", "Helvetica Neue", Arial, sans-serif',
+    h1: {
+      fontSize: "1rem",
+      fontWeight: "bolder",
+    },
     h2: {
       fontSize: "0.95rem",
       fontWeight: 700,
@@ -55,7 +59,7 @@ export const theme = createTheme({
     },
   },
   shape: {
-    borderRadius: 4,
+    borderRadius: 12,
   },
   components: {
     MuiButton: {
@@ -64,7 +68,7 @@ export const theme = createTheme({
       },
       styleOverrides: {
         root: {
-          borderRadius: 999,
+          borderRadius: 900,
           padding: "8px 20px",
         },
       },
@@ -76,7 +80,7 @@ export const theme = createTheme({
       styleOverrides: {
         root: {
           backgroundColor: "#fdfdfb",
-          padding: "12px 12px 18px 12px",
+          padding: "16px 16px 28px 16px",
           border: "1px solid rgba(0, 0, 0, 0.06)",
           boxShadow: "0 4px 16px rgba(0, 0, 0, 0.06)",
           transition:
