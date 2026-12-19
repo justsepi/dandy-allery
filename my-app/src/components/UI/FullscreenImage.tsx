@@ -9,7 +9,7 @@ import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 import Typography from "@mui/material/Typography";
 import { type GalleryItem } from "../../utils/data";
-import { Controller, FormProvider, useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { TextField } from "@mui/material";
 import { Box } from "@mui/material";
 
@@ -149,10 +149,7 @@ export default function CustomizedDialogs({
             <CloseIcon />
           </IconButton>
 
-          <FormProvider
-            onSubmit={handleSubmit(onSubmit)}
-            style={{ display: "block" }}
-          >
+          <form onSubmit={handleSubmit(onSubmit)} style={{ display: "block" }}>
             {isEditing && (
               <Controller
                 name="description"
@@ -214,7 +211,7 @@ export default function CustomizedDialogs({
                 </Typography>
               )}
             </DialogContent>
-          </FormProvider>
+          </form>
         </Box>
         <DialogActions
           sx={{

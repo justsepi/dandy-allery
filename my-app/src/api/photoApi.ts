@@ -1,15 +1,15 @@
 import axios from "axios";
 import { type GalleryItem } from "../utils/data";
 
-export interface PhotoItem {
-  id: string;
-  order: number;
-  img: string;
-  title: string;
-  description: string;
-  author: string;
-  featured?: boolean;
-}
+// export interface PhotoItem {
+//   id: string;
+//   order: number;
+//   img: string;
+//   title: string;
+//   description: string;
+//   author: string;
+//   featured?: boolean;
+// }
 
 const api = axios.create({
   baseURL: "http://localhost:4000",
@@ -31,10 +31,10 @@ export const updatePhoto = async (
   id: string,
   updates: Partial<GalleryItem>,
 ): Promise<GalleryItem> => {
-  const { data } = await api.patch<GalleryItem>("/photos/${id}", updates);
+  const { data } = await api.patch<GalleryItem>(`/photos/${id}`, updates);
   return data;
 };
 
 export const deletePhoto = async (id: string): Promise<void> => {
-  await api.delete("/photos/${id}");
+  await api.delete(`/photos/${id}`);
 };
