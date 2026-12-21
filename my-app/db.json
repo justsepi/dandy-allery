@@ -97,39 +97,6 @@
       "title": "Bike",
       "author": "@southside_customs",
       "description": "test test"
-    },
-    {
-      "img": "blob:http://localhost:5173/fd84127d-9c5c-43b4-962d-39449fe8a567",
-      "title": "wp11058350-gruvbox-wallpapers.png",
-      "author": "@you",
-      "description": "Uploaded Image",
-      "order": 12,
-      "id": "Oyfij2mPOh8"
-    },
-    {
-      "img": "blob:http://localhost:5173/0dab2f0c-5f0e-463e-9d64-448277da6a77",
-      "title": "Untitled.jpg",
-      "author": "@you",
-      "description": "Uploaded Image",
-      "order": 13,
-      "id": "wp4-GCpR1so"
-    },
-    {
-      "img": "blob:http://localhost:5173/068d5358-5dc2-4044-95fb-9a4c5f93abb2",
-      "title": "cover.jpg",
-      "author": "@you",
-      "description": "Uploaded Image",
-      "order": 14,
-      "id": "Us11JImv8QI"
-    },
-    {
-      "img": "blob:http://localhost:5173/8a5c3c13-d847-431e-9f8d-52a431b9a7d6",
-      "title": "Cozy Cinema-Inspired Loft Study.png",
-      "author": "@you",
-      "description": "Uploaded Image",
-      "order": 15,
-      "id": "kfQ20ZUm8vI"
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }

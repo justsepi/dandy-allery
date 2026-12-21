@@ -62,7 +62,13 @@ export default function TitlebarImageList() {
   };
 
   const deleteHandler = async (id: string) => {
+    const target = images.find((item) => item.id === id);
+
     await deletePhoto(id);
+    if (target?.img.startsWith("blobs:")) {
+      URL.revokeObjectURL(target.img);
+    }
+
     setImages((prev) => prev.filter((item) => item.id !== id));
     setOpen(false);
     setSelectedId(null);
