@@ -97,6 +97,16 @@
       "title": "Bike",
       "author": "@southside_customs",
       "description": "test test"
+    },
+    {
+      "img": "/images/wp11058350-gruvbox-wallpapers.png",
+
+      "title": "wp11058350-gruvbox-wallpapers.png",
+      "author": "@you",
+      "description": "Uploaded Image",
+      "order": 12,
+      "id": "7MDg48JujhM"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

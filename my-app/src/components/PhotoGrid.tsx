@@ -10,7 +10,18 @@ import {
   updatePhoto,
   deletePhoto,
   createPhoto,
+  getImageUrl,
 } from "../api/photoApi";
+
+// const STORAGE_KEY = "gallery_photos";
+
+// const readFilesDataUrl = (file: File): Promise<string> =>
+//   new Promise((resolve, reject) => {
+//     const reader = new FileReader();
+//     reader.onload = () => resolve(String(reader.result));
+//     reader.onerror = () => reject(reader.error);
+//     reader.readAsDataURL(file);
+//   });
 
 export default function TitlebarImageList() {
   const [images, setImages] = useState<GalleryItem[]>([]);
@@ -26,8 +37,11 @@ export default function TitlebarImageList() {
   // }, [images, image]);
 
   useEffect(() => {
-    getPhotos().then((photos) => setImages(photos));
+    getPhotos()
+      .then(setImages)
+      .catch((error) => console.error("Failed to load photos:", error));
   }, []);
+
   // useEffect(() => {
   //   async function getPhotos() {
   //     const response = await fetch("http://localhost:4000/photos");
@@ -39,18 +53,35 @@ export default function TitlebarImageList() {
   //   getPhotos().then((e) => setImages(e));
   // }, []);
 
+  // const uploadHandler = async (files: FileList) => {
+  //   for (const file of Array.from(files)) {
+  //     try {
+  //       const img = await readFilesDataUrl(file);
+
+  //       const newItem = {
+  //         id: crypto.randomUUID(),
+  //         img,
+  //         title: name,
+  //         author: "@you",
+  //         description: "Uploaded Image",
+  //         order: images.length,
+  //       };
+
+  //       setImages((prev) => [...prev, savedItem]);
+  //     } catch (error) {
+  //       console.error("Failed to upload photo:", error);
+  //     }
+  //   }
+  // };
+
   const uploadHandler = async (files: FileList) => {
     for (const file of Array.from(files)) {
-      const newItem: Omit<GalleryItem, "id"> = {
-        img: URL.createObjectURL(file),
-        title: file.name,
-        author: "@you",
-        description: "Uploaded Image",
-        order: images.length,
-      };
-
-      const savedItem = await createPhoto(newItem);
-      setImages((prev) => [...prev, savedItem]);
+      try {
+        const savedItem = await createPhoto(file);
+        setImages((prev) => [...prev, savedItem]);
+      } catch (error) {
+        console.error("Failed to upload photo:", error);
+      }
     }
   };
 
@@ -62,16 +93,14 @@ export default function TitlebarImageList() {
   };
 
   const deleteHandler = async (id: string) => {
-    const target = images.find((item) => item.id === id);
-
-    await deletePhoto(id);
-    if (target?.img.startsWith("blobs:")) {
-      URL.revokeObjectURL(target.img);
+    try {
+      await deletePhoto(id);
+      setImages((prev) => prev.filter((item) => item.id !== id));
+      setOpen(false);
+      setSelectedId(null);
+    } catch (error) {
+      console.error("Failed to delete photo:", error);
     }
-
-    setImages((prev) => prev.filter((item) => item.id !== id));
-    setOpen(false);
-    setSelectedId(null);
   };
   // const uploadHandler = (files: FileList) => {
   //   const newItem: GalleryItem[] = Array.from(files).map((file) => ({
@@ -134,7 +163,7 @@ export default function TitlebarImageList() {
               }}
             >
               <img
-                src={item.img}
+                src={getImageUrl(item.img)}
                 alt={item.title}
                 loading="lazy"
                 style={{

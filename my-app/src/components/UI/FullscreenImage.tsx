@@ -12,6 +12,7 @@ import { type GalleryItem } from "../../utils/data";
 import { Controller, useForm } from "react-hook-form";
 import { TextField } from "@mui/material";
 import { Box } from "@mui/material";
+import { getImageUrl } from "../../api/photoApi";
 
 interface ModalProps {
   open: boolean;
@@ -42,7 +43,8 @@ export default function CustomizedDialogs({
   open,
   setOpen,
   imageData,
-  setImages,
+  onUpdate,
+  onDelete,
 }: ModalProps) {
   const { control, handleSubmit } = useForm<IEditFormInputs>({
     values: imageData,
@@ -56,20 +58,17 @@ export default function CustomizedDialogs({
     setOpen(false);
   };
 
-  const deleteHandler = () => {
+  const deleteHandler = async () => {
     if (!imageData) return;
-    setImages((prev) => prev.filter((item) => item.id !== imageData.id));
+    await onDelete(imageData.id);
     setDeleteModal(false);
     handleClose();
   };
 
-  const onSubmit = (p: IEditFormInputs) => {
+  const onSubmit = async (p: IEditFormInputs) => {
     if (!imageData) return;
-    setImages((Prev) =>
-      Prev.map((item) => (item.id === imageData.id ? { ...item, ...p } : item)),
-    );
+    await onUpdate(imageData.id, { ...p, order: Number(p.order) });
     setIsEditing(false);
-    console.log(p);
   };
   console.log(isEditing);
   return (
@@ -125,7 +124,7 @@ export default function CustomizedDialogs({
             }}
           >
             <img
-              src={imageData?.img}
+              src={imageData ? getImageUrl(imageData.img) : ""}
               alt={imageData?.title}
               style={{
                 display: "block",
